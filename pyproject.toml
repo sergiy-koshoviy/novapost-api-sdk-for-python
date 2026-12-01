@@ -1,0 +1,43 @@
+[project]
+name = "novapost"
+dynamic = ["version"]
+description = "Unofficial Nova Poshta (Nova Post) API SDK for Python, with an optional Django integration."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Serhii Koshovyi" }]
+keywords = ["novapost", "nova poshta", "nova post", "delivery", "django"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Framework :: Django",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "requests>=2.31.0",
+]
+
+[project.optional-dependencies]
+django = ["Django>=4.2"]
+django-q = ["Django>=4.2", "django-q2>=1.4.0"]
+test = ["pytest>=7", "pytest-django>=4.5", "responses>=0.23", "Django>=4.2"]
+
+[project.urls]
+Homepage = "https://github.com/sergiy-koshoviy/novapost-api-sdk-for-python"
+Changelog = "https://github.com/sergiy-koshoviy/novapost-api-sdk-for-python/blob/main/CHANGELOG.md"
+"API documentation" = "https://api.novapost.com/developers/index.html#overview"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.dynamic]
+version = { attr = "novapost.version.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["novapost*"]
+
+[tool.setuptools.package-data]
+novapost = ["templates/**/*.html", "static/**/*.*"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "tests.settings"
+testpaths = ["tests"]

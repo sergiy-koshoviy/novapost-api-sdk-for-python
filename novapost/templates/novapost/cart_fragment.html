@@ -1,0 +1,63 @@
+{% load i18n novapost %}
+{% if novapost_include_assets is not False %}{% novapost_assets %}{% endif %}
+
+<div class="form-group">
+  <label>{% trans "Delivery method" %}:</label>
+  <div class="radio-group">
+    <label>
+      <input type="radio" name="delivery_method" value="pickup" checked>
+      {% trans "Pick up yourself" %}
+    </label>
+    <label>
+      <input type="radio" name="delivery_method" value="novapost">
+      {% trans "NovaPost" %}
+    </label>
+  </div>
+</div>
+
+<div id="novapost-section" class="novapost-section hidden">
+  <div class="form-group">
+    <label for="novapost-country">{% trans "Country" %}</label>
+    <select id="novapost-country" name="novapost_country">
+      <option value="">{% trans "Select country" %}</option>
+      <option value="UA" selected>{% trans "Ukraine" %}</option>
+      <option value="CZ">{% trans "Czech Republic" %}</option>
+      <option value="DE">{% trans "Germany" %}</option>
+      <option value="EE">{% trans "Estonia" %}</option>
+      <option value="HU">{% trans "Hungary" %}</option>
+      <option value="LT">{% trans "Lithuania" %}</option>
+      <option value="LV">{% trans "Latvia" %}</option>
+      <option value="MD">{% trans "Moldova" %}</option>
+      <option value="PL">{% trans "Poland" %}</option>
+      <option value="RO">{% trans "Romania" %}</option>
+      <option value="SK">{% trans "Slovakia" %}</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="novapost-division-category">{% trans "Division Category" %} *</label>
+    <select id="novapost-division-category" name="novapost_division_category" required>
+      <option value="">{% trans "Select category" %}</option>
+      <option value="Postomat">{% trans "Postomat" %}</option>
+      <option value="PostBranch">{% trans "Post Branch" %}</option>
+    </select>
+  </div>
+  <div class="form-group">
+    <label for="novapost-division-search">{% trans "Division" %}</label>
+    <div class="novapost-search-wrapper">
+      <input 
+        type="text" 
+        id="novapost-division-search" 
+        name="novapost_division_search"
+        placeholder="{% trans "Type at least 3 characters to search..." %}"
+        autocomplete="off"
+        disabled
+      >
+      <input 
+        type="hidden" 
+        id="novapost-division" 
+        name="novapost_division"
+      >
+      <div id="novapost-division-results" class="novapost-search-results hidden"></div>
+    </div>
+  </div>
+</div>

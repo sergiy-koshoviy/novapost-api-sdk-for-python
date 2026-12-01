@@ -1,0 +1,128 @@
+.novapost-section {
+  margin-top: 8px;
+}
+
+.novapost-section .form-group {
+  margin-bottom: 12px;
+}
+
+.novapost-section select {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 0.9rem;
+}
+
+.radio-group {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+@media (min-width: 768px) {
+  .radio-group {
+    flex-wrap: nowrap;
+  }
+}
+
+.hidden {
+  display: none;
+}
+
+.novapost-search-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.novapost-search-wrapper input[type="text"] {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 0.9rem;
+  box-sizing: border-box;
+}
+
+.novapost-search-results {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  margin-top: 4px;
+  max-height: 300px;
+  overflow-y: auto;
+  z-index: 1000;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.novapost-search-results.hidden {
+  display: none;
+}
+
+.novapost-search-result-item {
+  padding: 10px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #f3f4f6;
+  transition: background-color 0.2s;
+}
+
+.novapost-search-result-item:hover {
+  background-color: #f9fafb;
+}
+
+.novapost-search-result-item:last-child {
+  border-bottom: none;
+}
+
+.novapost-search-result-item.selected {
+  background-color: #e5e7eb;
+}
+
+.novapost-search-result-item .result-label {
+  font-weight: 500;
+  color: #111827;
+  margin-bottom: 2px;
+}
+
+.novapost-search-result-item .result-location {
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+.novapost-search-loading {
+  padding: 10px 12px;
+  text-align: center;
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.novapost-search-load-more {
+  padding: 10px 12px;
+  text-align: center;
+  border-top: 1px solid #e5e7eb;
+  background-color: #f9fafb;
+  cursor: pointer;
+  color: #3b82f6;
+  font-weight: 500;
+}
+
+.novapost-search-load-more:hover {
+  background-color: #f3f4f6;
+}
+
+
+
+
+
+
